@@ -27,7 +27,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 			KC_Q,    KC_W,    KC_F,    KC_P,    KC_B,         KC_J,    KC_L,    KC_U,    KC_Y,    KC_QUOT,
 			KC_A,    KC_R,    KC_S,    KC_T,    KC_G,         KC_M,    KC_N,    KC_E,    KC_I,    KC_O,
 			KC_Z,    KC_X,    KC_C,    KC_D,    KC_V,         KC_K,    KC_H,    KC_COMM, KC_DOT,  KC_SCLN,
-			MO(_ACT), KC_LSFT,                       KC_SPC,  MO(_SYM)
+					MO(_ACT), KC_LSFT,                       KC_SPC,  MO(_SYM)
 		       ),
 
 	/* ACT - ACTION LAYER (Navigation & Standard Modifiers)
@@ -38,10 +38,10 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 	 * -----------| _______| _______|                   | KC_ENT | KC_ESC |-----------
 	 */
 	[_ACT] = LAYOUT(
-			XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, KC_PGUP,      XXXXXXX, LCTL(KC_BSPC), KC_UP,   KC_TAB,  XXXXXXX,
-			KC_LCTL, KC_LALT, KC_LGUI, KC_LSFT, KC_PGDN,      KC_BSPC, KC_LEFT,       KC_DOWN, KC_RGHT, KC_DEL,
-			XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,      XXXXXXX, KC_HOME,       XXXXXXX, KC_END,  XXXXXXX,
-			_______, _______,                        KC_ENT,  KC_ESC
+			XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, KC_PGUP,      XXXXXXX, KC_STAB, KC_UP,   KC_TAB,  XXXXXXX,
+			KC_LCTL, KC_LALT, KC_LGUI, KC_LSFT, KC_PGDN,      KC_BSPC, KC_LEFT, KC_DOWN, KC_RGHT, KC_DEL,
+			XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,      XXXXXXX, KC_HOME, XXXXXXX, KC_END,  XXXXXXX,
+					_______, _______,                        KC_ENT,  KC_ESC
 		       ),
 
 	/* SYM - SYMBOL & NUMBER LAYER (Standard Modifiers Mirrored)
@@ -55,7 +55,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 			KC_BSLS, KC_1,    KC_2,    KC_3,    KC_SLSH,      KC_F1,       KC_F2,   KC_F8,   KC_F10,  KC_F12,
 			KC_LBRC, KC_4,    KC_5,    KC_6,    KC_RBRC,      TG(_MOUSE),  KC_LSFT, KC_LGUI, KC_LALT, KC_LCTL,
 			KC_GRV,  KC_7,    KC_8,    KC_9,    KC_0,         CW_TOGG,     XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,
-			KC_MINS, KC_EQL,                         _______,     _______
+					KC_MINS, KC_EQL,                         _______,     _______
 		       ),
 
 	/* MOUSE - MOUSE CONTROLLER LAYER
@@ -69,6 +69,6 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 			  XXXXXXX,    XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,      XXXXXXX,    MS_WHLU, MS_UP,   MS_WHLD, XXXXXXX,
 			  XXXXXXX,    XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,      TG(_MOUSE), MS_LEFT, MS_DOWN, MS_RGHT, XXXXXXX,
 			  XXXXXXX,    XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,      XXXXXXX,    MS_BTN1, MS_BTN3, MS_BTN2, XXXXXXX,
-			  _______, _______,                                    _______, _______
+					  _______, _______,                                    _______, _______
 			 )
 };
