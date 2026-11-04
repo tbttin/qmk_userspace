@@ -15,7 +15,6 @@ enum custom_layers {
 
 // Layout alias for readability (Standard 34-key split matrix)
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
-
 	/* ABC - BASE LAYER (Colemak-DH)
 	 * ----------------------------------------   ----------------------------------------
 	 * |  Q  |  W  |  F  |  P  |  B  |           |  J  |  L  |  U  |  Y  |  '  |
@@ -30,31 +29,31 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 					MO(_ACT), KC_LSFT,                       KC_SPC,  MO(_SYM)
 		       ),
 
-	/* ACT - ACTION LAYER (Navigation & Standard Modifiers)
+	/* ACT - ACTION LAYER (Navigation & One-Shot Modifiers + QK_REP)
 	 * ----------------------------------------   ----------------------------------------
 	 * |      |       |       |      | P UP |           |      |CTL+BS|  ↑   | TAB  |      |
-	 * | CTRL |  ALT  |  GUI  | SHIFT| P DN |           | BKSP |  ←   |  ↓   |  →   | DEL  |
-	 * |      |       |       |      |      |           |      | HOME |      | END  |      |
+	 * | OS_CTL| OS_ALT| OS_GUI|OS_SFT| P DN |           | BKSP |  ←   |  ↓   |  →   | DEL  |
+	 * |      |       |       |  REP |      |           |      | HOME |      | END  |      |
 	 * -----------| _______| _______|                   | KC_ENT | KC_ESC |-----------
 	 */
 	[_ACT] = LAYOUT(
-			XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, KC_PGUP,      XXXXXXX, KC_STAB, KC_UP,   KC_TAB,  XXXXXXX,
-			KC_LCTL, KC_LALT, KC_LGUI, KC_LSFT, KC_PGDN,      KC_BSPC, KC_LEFT, KC_DOWN, KC_RGHT, KC_DEL,
-			XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,      XXXXXXX, KC_HOME, XXXXXXX, KC_END,  XXXXXXX,
-					_______, _______,                        KC_ENT,  KC_ESC
+			XXXXXXX,       XXXXXXX,       XXXXXXX,       XXXXXXX,       KC_PGUP,      XXXXXXX, KC_STAB, KC_UP,   KC_TAB,  XXXXXXX,
+			OSM(MOD_LCTL), OSM(MOD_LALT), OSM(MOD_LGUI), OSM(MOD_LSFT), KC_PGDN,      KC_BSPC, KC_LEFT, KC_DOWN, KC_RGHT, KC_DEL,
+			XXXXXXX,       XXXXXXX,       XXXXXXX,        QK_REP,       XXXXXXX,      XXXXXXX, KC_HOME, XXXXXXX, KC_END,  XXXXXXX,
+					_______, _______,                                                     KC_ENT,  KC_ESC
 		       ),
 
-	/* SYM - SYMBOL & NUMBER LAYER (Standard Modifiers Mirrored)
+	/* SYM - SYMBOL & NUMBER LAYER (Mirrored One-Shot Modifiers)
 	 * ----------------------------------------   ----------------------------------------
 	 * |  \  |  1  |  2  |  3  |  /  |           |  F1  |  F2  |  F8  |  F10 |  F12 |
-	 * |  [  |  4  |  5  |  6  |  ]  |           |TG_MSE| SHIFT|  GUI |  ALT | CTRL |
-	 * |  `  |  7  |  8  |  9  |  0  |           | CAPS |      |      |      |      |
+	 * |  [  |  4  |  5  |  6  |  ]  |           |TG_MSE|OS_SFT|OS_GUI|OS_ALT|OS_CTL|
+	 * |  `  |  7  |  8  |  9  |  0  |           |      | REP  |      |      |      |
 	 * -----------| KC_MINS | KC_EQL |           | _______| _______|-----------
 	 */
 	[_SYM] = LAYOUT(
-			KC_BSLS, KC_1,    KC_2,    KC_3,    KC_SLSH,      KC_F1,       KC_F2,   KC_F8,   KC_F10,  KC_F12,
-			KC_LBRC, KC_4,    KC_5,    KC_6,    KC_RBRC,      TG(_MOUSE),  KC_LSFT, KC_LGUI, KC_LALT, KC_LCTL,
-			KC_GRV,  KC_7,    KC_8,    KC_9,    KC_0,         CW_TOGG,     XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,
+			KC_BSLS, KC_1,    KC_2,    KC_3,    KC_SLSH,      KC_F1,       KC_F2,         KC_F8,         KC_F10,        KC_F12,
+			KC_LBRC, KC_4,    KC_5,    KC_6,    KC_RBRC,      TG(_MOUSE),  OSM(MOD_LSFT), OSM(MOD_LGUI), OSM(MOD_LALT), OSM(MOD_LCTL),
+			KC_GRV,  KC_7,    KC_8,    KC_9,    KC_0,         XXXXXXX,     QK_REP,        XXXXXXX,       XXXXXXX,       XXXXXXX,
 					KC_MINS, KC_EQL,                         _______,     _______
 		       ),
 

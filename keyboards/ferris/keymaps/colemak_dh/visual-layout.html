@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>34-Key Layout Visualizer</title>
+    <style>
+        :root {
+            --bg-color: #f7f5f0;
+            --container-bg: #ffffff;
+            --text-main: #2b2b2b;
+            --text-muted: #8c8a82;
+            --key-bg: #faf8f5;
+            --key-border: #e6e3dc;
+            --thumb-bg: #eae6dd;
+            --osm-bg: #d0e1fd;
+            --osm-text: #1d4ed8;
+            --transparent-bg: #f3f4f6;
+            --transparent-text: #9ca3af;
+            --highlight-orange: #ffedd5;
+            --highlight-orange-border: #fed7aa;
+            --highlight-orange-text: #ea580c;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h1 {
+            font-weight: 700;
+            letter-spacing: -0.05em;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            font-size: 1.75rem;
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            max-width: 1300px;
+            width: 100%;
+        }
+
+        @media (max-width: 1100px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .column {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .layer-card {
+            background: var(--container-bg);
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            border: 1px solid #edebe6;
+        }
+
+        .layer-header {
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 20px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--bg-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .layer-subtitle {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        .keyboard-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            align-items: center;
+        }
+
+        .row {
+            display: flex;
+            gap: 6px;
+        }
+
+        .split-gap {
+            width: 40px;
+        }
+
+        .key {
+            width: 45px;
+            height: 45px;
+            background-color: var(--key-bg);
+            border: 1px solid var(--key-border);
+            border-radius: 6px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-weight: 600;
+            font-size: 0.95rem;
+            box-shadow: 0 2px 0 0 var(--key-border);
+            transition: all 0.1s ease;
+            position: relative;
+        }
+
+        .key.thumb {
+            background-color: var(--thumb-bg);
+            height: 42px;
+            width: 55px;
+            box-shadow: 0 2px 0 0 var(--key-border);
+        }
+
+        .key.osm {
+            background-color: var(--osm-bg);
+            border-color: #bfdbfe;
+            color: var(--osm-text);
+            box-shadow: 0 2px 0 0 #93c5fd;
+        }
+
+        .key.active-thumb {
+            background-color: var(--highlight-orange);
+            border-color: var(--highlight-orange-border);
+            color: var(--highlight-orange-text);
+            box-shadow: 0 2px 0 0 var(--highlight-orange-border);
+        }
+
+        .key.trans {
+            background-color: var(--transparent-bg);
+            color: var(--transparent-text);
+            border-color: #e5e7eb;
+            box-shadow: 0 2px 0 0 #d1d5db;
+            font-weight: 400;
+            font-size: 0.8rem;
+        }
+
+        .key.empty {
+            background-color: transparent;
+            border: 1px dashed var(--key-border);
+            color: var(--text-muted);
+            box-shadow: none;
+            font-weight: 400;
+            font-size: 0.8rem;
+        }
+
+        .sub-legend {
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+            font-weight: 400;
+        }
+
+        .roadblock {
+            color: #ef4444;
+            font-size: 0.75rem;
+            margin-top: 1px;
+        }
+
+        .legend-footer {
+            margin-top: 30px;
+            display: flex;
+            gap: 20px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .legend-color {
+            width: 16px;
+            height: 16px;
+            border-radius: 4px;
+            border: 1px solid var(--key-border);
+        }
+    </style>
+</head>
+<body>
+
+    <h1>34-Key Custom Layout Visualizer</h1>
+
+    <div class="dashboard">
+        
+        <!-- LEFT COLUMN LAYERS -->
+        <div class="column">
+            
+            <!-- ABC LAYER -->
+            <div class="layer-card">
+                <div class="layer-header">
+                    <span>_ABC</span>
+                    <span class="layer-subtitle">Base Layer (Colemak-DH)</span>
+                </div>
+                <div class="keyboard-grid">
+                    <div class="row">
+                        <div class="key">Q</div><div class="key">W</div><div class="key">F</div><div class="key">P</div><div class="key">B</div>
+                        <div class="split-gap"></div>
+                        <div class="key">J</div><div class="key">L</div><div class="key">U</div><div class="key">Y</div><div class="key">'</div>
+                    </div>
+                    <div class="row">
+                        <div class="key">A</div><div class="key">R</div><div class="key">S</div><div class="key">T</div><div class="key">G</div>
+                        <div class="split-gap"></div>
+                        <div class="key">M</div><div class="key">N</div><div class="key">E</div><div class="key">I</div><div class="key">O</div>
+                    </div>
+                    <div class="row">
+                        <div class="key">Z</div><div class="key">X</div><div class="key">C</div><div class="key">D</div><div class="key">V</div>
+                        <div class="split-gap"></div>
+                        <div class="key">K</div><div class="key">H</div><div class="key">,<div class="sub-legend">&lt;</div></div><div class="key">.<div class="sub-legend">&gt;</div></div><div class="key">;<div class="sub-legend">:</div></div>
+                    </div>
+                    <div class="row" style="margin-top: 6px;">
+                        <div class="key thumb">⚙️</div><div class="key thumb">⇧</div>
+                        <div class="split-gap" style="width: 20px;"></div>
+                        <div class="key thumb">␣</div><div class="key thumb">🔢</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ACT LAYER -->
+            <div class="layer-card">
+                <div class="layer-header">
+                    <span>_ACT</span>
+                    <span class="layer-subtitle">Action Layer (Nav & Modifiers)</span>
+                </div>
+                <div class="keyboard-grid">
+                    <div class="row">
+                        <div class="key empty">—</div><div class="key empty">—</div><div class="key empty">—</div><div class="key empty">—</div><div class="key">⇞</div>
+                        <div class="split-gap"></div>
+                        <div class="key empty">—</div><div class="key">⇤</div><div class="key">↑</div><div class="key">⇥</div><div class="key empty">—</div>
+                    </div>
+                    <div class="row">
+                        <div class="key osm">⎈</div><div class="key osm">⌥</div><div class="key osm">⌘</div><div class="key osm">⇧</div><div class="key">⇟</div>
+                        <div class="split-gap"></div>
+                        <div class="key">⌫</div><div class="key">←</div><div class="key">↓</div><div class="key">→</div><div class="key">⌦</div>
+                    </div>
+                    <div class="row">
+                        <div class="key empty">—</div><div class="key empty">—</div><div class="key empty">—</div><div class="key">🔁</div><div class="key empty">—</div>
+                        <div class="split-gap"></div>
+                        <div class="key empty">—</div><div class="key">⇱</div><div class="key empty">—</div><div class="key">⇲</div><div class="key empty">—</div>
+                    </div>
+                    <div class="row" style="margin-top: 6px;">
+                        <div class="key thumb active-thumb">⚙️</div><div class="key thumb trans">___</div>
+                        <div class="split-gap" style="width: 20px;"></div>
+                        <div class="key thumb">↵</div><div class="key thumb">⎋</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- RIGHT COLUMN LAYERS -->
+        <div class="column">
+            
+            <!-- SYM LAYER -->
+            <div class="layer-card">
+                <div class="layer-header">
+                    <span>_SYM</span>
+                    <span class="layer-subtitle">Symbol & Number Layer</span>
+                </div>
+                <div class="keyboard-grid">
+                    <div class="row">
+                        <div class="key">\<div class="sub-legend">|</div></div><div class="key">1<div class="sub-legend">!</div></div><div class="key">2<div class="sub-legend">@</div></div><div class="key">3<div class="sub-legend">#</div></div><div class="key">/<div class="sub-legend">?</div></div>
+                        <div class="split-gap"></div>
+                        <div class="key">F1</div><div class="key">F2</div><div class="key">F8</div><div class="key">F10</div><div class="key">F12</div>
+                    </div>
+                    <div class="row">
+                        <div class="key">[<div class="sub-legend">{</div></div><div class="key">4<div class="sub-legend">$</div></div><div class="key">5<div class="sub-legend">%</div></div><div class="key">6<div class="sub-legend">^</div></div><div class="key">]<div class="sub-legend">}</div></div>
+                        <div class="split-gap"></div>
+                        <div class="key thumb">🖱️</div><div class="key osm">⇧</div><div class="key osm">⌘</div><div class="key osm">⌥</div><div class="key osm">⎈</div>
+                    </div>
+                    <div class="row">
+                        <div class="key">`<div class="sub-legend">~</div></div><div class="key">7<div class="sub-legend">&amp;</div></div><div class="key">8<div class="sub-legend">*</div></div><div class="key">9<div class="sub-legend">(</div></div><div class="key">0<div class="sub-legend">)</div></div>
+                        <div class="split-gap"></div>
+                        <div class="key empty">—</div><div class="key">🔁</div><div class="key empty">—</div><div class="key empty">—</div><div class="key empty">—</div>
+                    </div>
+                    <div class="row" style="margin-top: 6px;">
+                        <div class="key thumb">-<div class="sub-legend">_</div></div><div class="key thumb">=<div class="sub-legend">+</div></div>
+                        <div class="split-gap" style="width: 20px;"></div>
+                        <div class="key thumb trans">___</div><div class="key thumb active-thumb">🔢</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="layer-card">
+                <div class="layer-header">
+                    <span>_MOUSE</span>
+                    <span class="layer-subtitle">Mouse Navigation Layer</span>
+                </div>
+                <div class="keyboard-grid">
+                    <div class="row">
+                        <div class="key empty">—</div><div class="key empty">—</div><div class="key empty">—</div><div class="key empty">—</div><div class="key empty">—</div>
+                        <div class="split-gap"></div>
+                        <div class="key empty">—</div><div class="key">📜↑</div><div class="key">🖱️↑</div><div class="key">📜↓</div><div class="key empty">—</div>
+                    </div>
+                    <div class="row">
+                        <div class="key empty">—</div><div class="key empty">—</div><div class="key empty">—</div><div class="key empty">—</div><div class="key empty">—</div>
+                        <div class="split-gap"></div>
+                        <div class="key thumb">🖱️<span class="roadblock">⛔</span></div><div class="key">🖱️←</div><div class="key">🖱️↓</div><div class="key">🖱️→</div><div class="key empty">—</div>
+                    </div>
+                    <div class="row">
+                        <div class="key empty">—</div><div class="key empty">—</div><div class="key empty">—</div><div class="key empty">—</div><div class="key empty">—</div>
+                        <div class="split-gap"></div>
+                        <div class="key empty">—</div><div class="key">👆₁</div><div class="key">👆₃</div><div class="key">👆₂</div><div class="key empty">—</div>
+                    </div>
+                    <div class="row" style="margin-top: 6px;">
+                        <div class="key thumb trans">___</div><div class="key thumb trans">___</div>
+                        <div class="split-gap" style="width: 20px;"></div>
+                        <div class="key thumb trans">___</div><div class="key thumb trans">___</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="legend-footer">
+        <div class="legend-item">
+            <div class="legend-color" style="background-color: var(--key-bg);"></div>
+            <span>Standard Key</span>
+        </div>
+        <div class="legend-item">
+            <div class="legend-color" style="background-color: var(--thumb-bg);"></div>
+            <span>Layer / Base Thumb</span>
+        </div>
+        <div class="legend-item">
+            <div class="legend-color" style="background-color: var(--osm-bg);"></div>
+            <span>One-Shot Modifier (OSM)</span>
+        </div>
+        <div class="legend-item">
+            <div class="legend-color" style="background-color: var(--highlight-orange);"></div>
+            <span>Active Layer Trigger / State</span>
+        </div>
+        <div class="legend-item">
+            <div class="legend-color" style="background-color: var(--transparent-bg);"></div>
+            <span>Transparent Pass-through (___)</span>
+        </div>
+    </div>
+
+</body>
+</html>
