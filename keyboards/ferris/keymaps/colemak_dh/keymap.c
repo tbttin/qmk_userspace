@@ -1,11 +1,14 @@
 /* https://www.reddit.com/r/ErgoMechKeyboards/comments/w169sa/a_simple_34key_layout_with_oneshot_mods/
  * https://github.com/rizo
+ *
+ * Pro Micro / Caterina (avrdude):
+ *   Left: qmk flash -kb ferris/sweep -km <keymap> -bl avrdude-split-left
  */
 #include QMK_KEYBOARD_H
 
 #define KC_STAB LSFT(KC_TAB)
 
-// Define Layer Names
+/* Define Layer Names */
 enum custom_layers {
 	_ABC = 0,
 	_ACT,
@@ -13,7 +16,7 @@ enum custom_layers {
 	_MOUSE
 };
 
-// Layout alias for readability (Standard 34-key split matrix)
+/* Layout alias for readability (Standard 34-key split matrix) */
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 	/* ABC - BASE LAYER (Colemak-DH)
 	 * ----------------------------------------   ----------------------------------------
@@ -31,15 +34,15 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
 	/* ACT - ACTION LAYER (Navigation & One-Shot Modifiers + QK_REP)
 	 * ----------------------------------------   ----------------------------------------
-	 * |      |       |       |      | P UP |           |      |CTL+BS|  ↑   | TAB  |      |
-	 * | OS_CTL| OS_ALT| OS_GUI|OS_SFT| P DN |           | BKSP |  ←   |  ↓   |  →   | DEL  |
-	 * |      |       |       |  REP |      |           |      | HOME |      | END  |      |
+	 * |      |       |       |      | P UP |           |      |S_Tab |  ↑   | TAB  |      |
+	 * | OS_CTL| OS_ALT| OS_GUI|OS_SFT| P DN |          | BKSP |  ←   |  ↓   |  →   | DEL  |
+	 * |      |       | KC_APP|  REP |      |           |      | HOME |      | END  |      |
 	 * -----------| _______| _______|                   | KC_ENT | KC_ESC |-----------
 	 */
 	[_ACT] = LAYOUT(
 			XXXXXXX,       XXXXXXX,       XXXXXXX,       XXXXXXX,       KC_PGUP,      XXXXXXX, KC_STAB, KC_UP,   KC_TAB,  XXXXXXX,
 			OSM(MOD_LCTL), OSM(MOD_LALT), OSM(MOD_LGUI), OSM(MOD_LSFT), KC_PGDN,      KC_BSPC, KC_LEFT, KC_DOWN, KC_RGHT, KC_DEL,
-			XXXXXXX,       XXXXXXX,       XXXXXXX,        QK_REP,       XXXXXXX,      XXXXXXX, KC_HOME, XXXXXXX, KC_END,  XXXXXXX,
+			XXXXXXX,       XXXXXXX,       KC_APP,         QK_REP,       XXXXXXX,      XXXXXXX, KC_HOME, XXXXXXX, KC_END,  XXXXXXX,
 					_______, _______,                                                     KC_ENT,  KC_ESC
 		       ),
 
